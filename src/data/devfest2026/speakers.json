@@ -150,7 +150,7 @@
       "talk": {
         "title": "O Mercado de Desenvolvedores no Contexto da Indústria",
         "description": "A palestra vai abordar minha experiência profissional trabalhando com desenvolvimento dentro do Grupo Boticário, mostrando na prática como uma grande indústria utiliza tecnologia para conectar seus processos de produção, gestão e operação. O Grupo Boticário possui uma estrutura de indústria inteligente, onde sistemas como MES/MOM e SAP ERP têm um papel fundamental no funcionamento e na integração da operação industrial.\n\nTambém pretendo demonstrar um pouco como a Inteligência Artificial está impactando esse mercado e mudando a forma como os desenvolvedores trabalham, trazendo cada vez mais possibilidades que vão além do desenvolvimento de código, envolvendo também ideias relacionadas ao produto, comunicação e até tópicos mais avançados dentro da Ciência da Computação.\n\nPor fim, quero falar sobre carreira e sobre como começar a trabalhar nessa área, compartilhando um pouco do que aprendi na minha trajetória e mostrando quais caminhos podem ser interessantes para quem está começando na tecnologia e vê a indústria como uma área interessante para seguir carreira. A ideia é trazer uma visão bem prática de como é trabalhar como desenvolvedor dentro de uma indústria inteligente e das oportunidades e desafios desse mercado.",
-        "time": "14H00 - 14H40",
+        "time": "14H45 - 15H25",
         "duration": "40 min"
       }
     },
@@ -169,7 +169,7 @@
       "talk": {
         "title": "Não era só um bug: o que um incidente em um sistema legado me ensinou sobre engenharia e IA.",
         "description": "Uma alteração aparentemente simples em um sistema corporativo legado acabou revelando um problema muito maior: regras de negócio distribuídas entre código, banco de dados, permissões e diferentes etapas de um workflow.\n\nNesta palestra, compartilho de forma anonimizada como um incidente real evoluiu de uma correção pontual para uma investigação mais estruturada sobre comportamento do sistema, regras de negócio, testes e retrocompatibilidade. Mostro como a IA foi utilizada para acelerar a análise de código, SQL, hipóteses e cenários de teste, mas também como respostas tecnicamente convincentes podem estar erradas quando não são confrontadas com evidências reais do sistema.\n\nA partir dessa experiência, apresento aprendizados práticos sobre como investigar sistemas legados, validar hipóteses, reconstruir regras de negócio com os usuários e utilizar IA como apoio à engenharia sem transformá-la em fonte de verdade. A ideia é mostrar que um bug pode ser mais do que algo a corrigir: pode ser o ponto de partida para entender melhor o sistema e reduzir o risco da próxima mudança.",
-        "time": "14H45 - 15H25",
+        "time": "14H00 - 14H40",
         "duration": "40 min"
       }
     },
@@ -213,26 +213,6 @@
       }
     },
     {
-      "id": 13,
-      "name": "Guilherme Doniani Lopes",
-      "role": "",
-      "company": "",
-      "bio": "Sou CTO da Assaad Educação, edtech de preparação para ENEM e vestibulares com 18 mil alunos, onde lidero uma operação construída com IA no centro: agentes em produção, correção automatizada de redação e geração de conteúdo em escala. Antes disso fui CTO e co-fundador do Front CRM, com exit em 2025, e fundei a Digital Warriors, agência de IA aplicada. Sou de São José dos Campos e comecei aqui mesmo, na Embraer, onde passei 12 anos entre chão de fábrica, melhoria contínua e automação e foi lá que aprendi a lição que uso até hoje: automatizar processo ruim só acelera o problema. Sou formado em Sistemas de Informação, com MBA pela FGV e especialização em Gestão de Projetos pela UC Irvine.",
-      "image": "images/speakers/guilherme.jpeg",
-      "track": "Community",
-      "isGuest": false,
-      "social": {
-        "linkedin": "https://www.linkedin.com/in/doniani",
-        "instagram": "https://instagram.com/doniani"
-      },
-      "talk": {
-        "title": "IA First na prática: agentes em produção sem estourar a conta",
-        "description": "Colocar um agente de IA para funcionar em demonstração é fácil. Difícil é mantê-lo em produção atendendo milhares de usuários por dia, com qualidade auditável e sem que o custo de API cresça mais rápido que o resultado. É esse o problema que enfrentamos na Assaad Educação, uma edtech com 18 mil alunos, ao construir uma operação IA First do zero em seis meses.\n\nNesta palestra mostro o caminho real: arquitetura multiagente para atendimento, agentes especializados por disciplina para monitoria, correção automatizada de redação em cinco competências e um pipeline de IA que tratou mais de 36 mil questões com taxa de erro abaixo de 1%. E mostro sobretudo a parte que raramente aparece em palco: como derrubamos 85% do custo diário de atendimento trocando o modelo dos subagentes, como cortamos pela metade o custo por correção com prompt caching e processamento flexível, e como uma auditoria revelou bugs de prompt que impactavam diretamente a nota do aluno.\n\nTambém vou falar do que deu errado. Um squad inteiro de agentes encerrado depois de um mês, um pipeline de IA descartado por inviabilidade de custo-benefício e uma falha silenciosa na transferência para atendimento humano que só apareceu numa auditoria. A tese central é simples e vem de vinte anos atrás, no chão de fábrica da Embraer: automatizar processo ruim só acelera o problema. IA First não é colocar IA em cima do que já existe, é redesenhar o processo com ela no centro. Quem sai da palestra leva um método aplicável de medição de custo por operação e de decisão sobre quando otimizar, quando escalar e quando matar uma frente de IA.",
-        "time": "14H45 - 15H25",
-        "duration": "40 min"
-      }
-    },
-    {
       "id": 14,
       "name": "Ítalo José",
       "role": "",
@@ -268,7 +248,7 @@
       "talk": {
         "title": "Spec-Driven Development com Gemini",
         "description": "A palestra apresenta o Spec-Driven Development (SDD) como uma evolução do desenvolvimento de software com IA.\n\nComeçamos pelo Vibe Coding, uma abordagem em que o desenvolvedor descreve o que quer e deixa a IA gerar e modificar o código de forma iterativa. Apesar de ser extremamente produtivo para prototipação, esse modelo pode gerar código inconsistente, decisões implícitas, retrabalho e comportamentos inesperados conforme o projeto cresce.\n\nO Spec-Driven Development propõe uma mudança de abordagem: antes de pedir para a IA escrever o código, definimos claramente o que deve ser construído e como saberemos que está correto. A especificação se torna a fonte de verdade, descrevendo contexto, requisitos, regras de negócio, comportamento esperado, edge cases e critérios de aceitação.\n\nDurante a palestra, irei mostrar como construir uma especificação na prática e como utilizá-la para gerar um plano de implementação e orientar a criação do código. O Gemini será utilizado como coding assistant, permitindo demonstrar como uma especificação bem estruturada reduz ambiguidades, limita decisões inventadas pelo modelo e torna o desenvolvimento com IA mais previsível.",
-        "time": "10H30 - 11H10",
+        "time": "16H00 - 16H40",
         "duration": "40 min"
       }
     },
@@ -361,7 +341,7 @@
       "talk": {
         "title": "Da conversa à operação: construindo agentes de IA para restaurantes — o caso Finn",
         "description": "",
-        "time": "16H00 - 16H40",
+        "time": "10H30 - 11H10",
         "duration": "40 min"
       }
     },
