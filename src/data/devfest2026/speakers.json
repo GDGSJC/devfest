@@ -14,8 +14,8 @@
         "instagram": "https://www.instagram.com/victorpug.exe/"
       },
       "talk": {
-        "title": "",
-        "description": "",
+        "title": "Recompensas, LLMs e Robôs Espaciais? O Novo Capítulo da IA Física",
+        "description": "Como a Inteligência Artificial sai da tela para interagir com o mundo físico — e até com o espaço 🌎? Nesta palestra, embarcamos em uma jornada técnica que começa nos fundamentos do Aprendizado por Reforço, passa pela explosão dos LLMs e culmina na nova era da robótica multimodal com o Gemini Robotics 2.5. Vamos explorar como a arquitetura de \"dois cérebros\" combina raciocínio espacial em tempo real com fine-tunning de Gemini 4, garantindo segurança, destreza de nível humano e adaptação a cenários inéditos — desde linhas de produção até experimentos espaciais.",
         "time": "16H00 - 16H40",
         "duration": "40 min",
         "workshopTime": "10H30 - 11H55",
@@ -54,8 +54,8 @@
         "instagram": "https://www.instagram.com/julianokimura/"
       },
       "talk": {
-        "title": "",
-        "description": "",
+        "title": "Aprenda mais rápido que a Inteligência Artificial",
+        "description": "Tudo o que você precisa saber para se preparar para uma nova era.",
         "time": "14H45 - 15H25",
         "duration": "40 min"
       }
@@ -72,8 +72,8 @@
       "isGuest": true,
       "social": {},
       "talk": {
-        "title": "",
-        "description": "",
+        "title": "AI DevSecOps: como quebrar (e proteger) um agente de IA",
+        "description": "Nesta palestra, mostro como pensar a segurança de agentes com AI DevSecOps, combinando red teaming, human-in-the-loop e guardrails técnicos alinhados ao OWASP Top 10 for LLM. Em uma demo ao vivo com Gemini e Google ADK, o agente é atacado com prompt injection, vazamento de dados e excessive agency, e as defesas bloqueiam tudo em tempo real. Você sai com um checklist prático para começar pequeno e colocar guardrails antes de levar seu agente para produção.",
         "time": "10H30 - 11H10",
         "duration": "40 min"
       }
@@ -189,26 +189,6 @@
         "title": "Além do Try/Catch: Como projetar software resiliente para o mundo real?",
         "description": "Tratamento de exceções básicas não é suficiente quando um sistema enfrenta o caos da nuvem, falhas de rede ou cargas imprevisíveis. Em ambientes onde a intervenção manual ou um rollback imediato não são opções viáveis, o software precisa ser projetado para antecipar a falha e continuar operando.\n\nNesta palestra, vamos explorar além dos blocos de código defensivos tradicionais e mergulhar em padrões arquiteturais de resiliência, como rate limiting, idempotência, degradação graciosa e isolamento de falhas. Utilizando cenários críticos como exemplos práticos aplicáveis a APIs, microsserviços e sistemas de IA, será possível descobrir como elevar o nível da engenharia para construir sistemas que realmente sobrevivem no dia a dia do mercado.",
         "time": "14H00 - 14H40",
-        "duration": "40 min"
-      }
-    },
-    {
-      "id": 14,
-      "name": "Ítalo José",
-      "role": "",
-      "company": "",
-      "bio": "Mantenedor full-time do Meteor JS, há 4 anos trabalhando com devtools e aplicações em tempo real. Atuou na NodeSource, trabalhando no APM mais rápido do mercado Node. 4x MVP, organizador de eventos como CityJS e o finado DevCircles São Paulo, além de já ter dado palestra em diversos países. Uma curiosidade sobre ele: já construiu um carro autônomo real na China.",
-      "image": "images/speakers/italo.jpeg",
-      "track": "Community",
-      "isGuest": false,
-      "social": {
-        "linkedin": "https://linkedin.com/in/italojs",
-        "github": "https://github.com/italojs"
-      },
-      "talk": {
-        "title": "Além do WebSocket: o que faz uma aplicação ser realmente realtime?",
-        "description": "Muitos programadores acreditam que aplicações realtime se resumem a abrir um WebSocket ou gerenciar algumas sessões. Mas isso é só a ponta do iceberg em uma aplicação realtime de produção altamente escalável.\n\nNesta palestra, vamos explorar decisões de arquitetura como atualizações otimistas, alterações concorrentes, distribuição de dados e os custos de manter clientes sincronizados, inclusive diante de falhas. Também discutiremos como aplicações realtime se diferenciam de APIs REST quando o assunto é escalabilidade. O Meteor será nosso estudo de caso, com aprendizados aplicáveis a outras stacks e sem exigir experiência prévia com o framework.",
-        "time": "16H00 - 16H40",
         "duration": "40 min"
       }
     },
