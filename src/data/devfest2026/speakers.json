@@ -1,26 +1,6 @@
 {
   "speakers": [
     {
-      "id": 1,
-      "name": "Teo Calvo",
-      "role": "",
-      "company": "",
-      "bio": "Estatístico, Twitch Partner, GeForce Partner, GitHub Star, Google AI Community Builder e LinkedIn Top Voice, Téo tem uma trajetória passando por empresas como Globo, Gamers Club, Via Varejo, Grupo Boticário e SAS Institute.",
-      "image": "images/speakers/teo.jpeg",
-      "track": "Principal",
-      "isGuest": true,
-      "social": {
-        "linkedin": "https://linkedin.com/in/teocalvo",
-        "instagram": "https://www.instagram.com/teomewhy/?hl=pt"
-      },
-      "talk": {
-        "title": "Sim! Você ainda precisa de uma Feature Store!",
-        "description": "",
-        "time": "11H15 - 12H00",
-        "duration": "45 min"
-      }
-    },
-    {
       "id": 2,
       "name": "Victor Pugliese",
       "role": "",

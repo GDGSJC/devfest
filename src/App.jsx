@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Calendar, MapPin, Clock, Users, Heart, ExternalLink, Github, Twitter, Instagram, Linkedin, Mic, Award } from 'lucide-react'
+import { Calendar, MapPin, Clock, Users, Heart, ExternalLink, Github, Twitter, Instagram, Linkedin, Mic, Award, Smartphone, Sparkles } from 'lucide-react'
 import './App.css'
 
 // Import JSON data
@@ -128,76 +128,126 @@ const App = () => {
     { time: '16H50 - 17H00', activity: 'Encerramento + Sorteios', description: 'Cerimônia de encerramento e premiação' }
   ]
 
-  // Kids track activities (6-15 anos)
-  const kidsActivities = [
+  // Kids track schedule (6-15 anos - MV Cultura Maker)
+  const kidsSchedule = [
     {
-      time: '10H25 - 17H00',
-      activity: 'Oficina de Programação',
-      description: 'Soon',
+      time: '10H30 - 11H50',
+      label: '1º Período',
+      activity: 'Desenvolvimento de um Game',
+      description: 'Uma experiência de criação de jogos, explorando a criatividade, a lógica e o universo da tecnologia.',
+      icon: '🎮',
       type: 'programming'
     },
-    // {
-    //   time: '11H00', 
-    //   activity: 'Oficina Maker',
-    //   description: 'Montagem da Caixinha Porta Trecos',
-    //   type: 'maker'
-    // },
-    // {
-    //   time: '14H00',
-    //   activity: 'Oficina de Programação', 
-    //   description: 'Criação de um jogo',
-    //   type: 'programming'
-    // },
-    // {
-    //   time: '14H50',
-    //   activity: 'Oficina Maker',
-    //   description: 'Montagem do Ventilador Maker',
-    //   type: 'maker'
-    // },
-    // {
-    //   time: '16H00',
-    //   activity: 'Oficina de Programação',
-    //   description: 'com Arduino e Protoboard com leds',
-    //   type: 'programming'
-    // }
+    {
+      time: '12H00 - 13H45',
+      label: 'Intervalo',
+      activity: 'Intervalo para almoço',
+      description: 'As crianças deverão permanecer acompanhadas pelos responsáveis.',
+      icon: '🍽️',
+      type: 'break'
+    },
+    {
+      time: '14H00 - 15H30',
+      label: '2º Período',
+      activity: 'Montagem do Carro Maker',
+      description: 'Atividade prática de construção de um carro Maker, estimulando a experimentação, a criatividade e o aprendizado através da montagem.',
+      icon: '🚗',
+      type: 'maker'
+    },
+    {
+      time: '15H30 - 16H00',
+      label: 'Intervalo',
+      activity: 'Coffee break',
+      description: 'Intervalo para alimentação e descanso.',
+      icon: '☕',
+      type: 'break'
+    },
+    {
+      time: '16H00 - 16H30',
+      label: '3º Período',
+      activity: 'Customização do Carro Maker',
+      description: 'Momento de colocar a imaginação em prática, personalizando o carro construído e dando uma identidade única à sua criação.',
+      icon: '🎨',
+      type: 'maker'
+    },
+    {
+      time: '16H30',
+      label: 'Encerramento',
+      activity: 'Encerramento das atividades',
+      description: 'As crianças receberão um Certificado de Pequeno Inventor.',
+      icon: '🏅',
+      type: 'closing'
+    }
   ]
 
-  // Kids Little track activities (2-5 anos)
-  const kidsLittlePeriods = [
+  // Kids Little track schedule (2-5 anos - Unimate Maker)
+  const kidsLittleSchedule = [
     {
+      kind: 'period',
       period: '1º Período',
       theme: 'Meu Amigo Robô',
       time: '10H30 - 11H50',
       icon: '🤖',
       activities: [
-        { time: '10H30 - 10H40', activity: 'Acolhida', description: 'Recepção e adaptação ao ambiente.' },
-        { time: '10H40 - 11H10', activity: 'Meu Amigo Robô', description: 'Contação de história e criação de robô com materiais recicláveis, pinturas e decorações.' },
+        { time: '10H30 - 10H40', activity: 'Acolhida', description: 'Acolhida e adaptação ao ambiente.' },
+        { time: '10H40 - 11H10', activity: 'Meu Amigo Robô', description: 'Contação de história e criação de robôs com materiais recicláveis.' },
         { time: '11H10 - 11H30', activity: 'Construindo com Kid K’NEX', description: 'Construção de robôs com peças de robótica estrutural.' },
-        { time: '11H30 - 11H50', activity: 'Desafio dos Pequenos Inventores', description: 'Jogos com números, quantidades, cores e formas geométricas, associação e jogo da memória e construção com peças de robótica estrutural.' }
+        { time: '11H30 - 11H50', activity: 'Desafio dos Pequenos Inventores', description: 'Jogos educativos, números, cores, formas e memória.' }
       ]
     },
     {
+      kind: 'milestone',
+      time: '12H00 - 13H45',
+      icon: '🍽️',
+      activity: 'Intervalo para almoço',
+      description: 'As crianças deverão permanecer acompanhadas pelos responsáveis.',
+      variant: 'break'
+    },
+    {
+      kind: 'period',
       period: '2º Período',
       theme: 'Um Natal de Construções e Descobertas',
       time: '14H00 - 15H30',
       icon: '🎄',
       activities: [
-        { time: '14H00 - 14H30', activity: 'Desafio das Cores: A Rena do Papai Noel', description: 'Identificação, separação de cores, quantidades e construção com peças de robótica estrutural.' },
-        { time: '14H30 - 15H10', activity: 'Meu Papai Noel Iluminado', description: 'Explorando luz e criatividade, as crianças irão pintar e decorar um cartão do Papai Noel com LED.' },
-        { time: '15H10 - 15H30', activity: 'A Casa do Papai Noel', description: 'Construção criativa com as peças de robótica estrutural, explorando montagem e imaginação.' }
+        { time: '14H00 - 14H30', activity: 'Desafio das Cores: A Rena do Papai Noel', description: 'Identificação de cores, quantidades e construção.' },
+        { time: '14H30 - 15H10', activity: 'Meu Papai Noel Iluminado', description: 'Pintura e decoração de um cartão com LED.' },
+        { time: '15H10 - 15H30', activity: 'A Casa do Papai Noel', description: 'Construção criativa com peças de robótica estrutural.' }
       ]
     },
     {
+      kind: 'milestone',
+      time: '15H30 - 16H00',
+      icon: '☕',
+      activity: 'Coffee break',
+      description: 'Intervalo para alimentação e descanso.',
+      variant: 'break'
+    },
+    {
+      kind: 'period',
       period: '3º Período',
       theme: 'Uma Experiência de Neve',
       time: '16H00 - 16H40',
       icon: '❄️',
       activities: [
-        { time: '16H00 - 16H10', activity: 'Tempestade de Neve', description: 'Experiência visual e de descoberta, explorando o tema.' },
-        { time: '16H10 - 16H40', activity: 'Neve nas Minhas Mãos', description: 'Experiência sensorial com produção de neve, decoração e montagem em um potinho para levar para casa.' }
+        { time: '16H00 - 16H10', activity: 'Tempestade de Neve', description: 'Experiência visual e de descoberta.' },
+        { time: '16H10 - 16H40', activity: 'Neve nas Minhas Mãos', description: 'Experiência sensorial com produção de neve, decoração e montagem de um potinho para levar para casa.' }
       ]
+    },
+    {
+      kind: 'milestone',
+      time: '16H40',
+      icon: '🏅',
+      activity: 'Encerramento das atividades',
+      description: 'As crianças poderão levar suas produções para casa e receberão um Certificado de Pequeno Inventor.',
+      variant: 'closing'
     }
   ]
+
+  const kidsLocationInfo = {
+    text: 'A Trilha Kids fica no 1º Andar (Térreo) do Parque de Inovação Tecnológica (PIT), com acesso pelo Corredor das Salas Nexus, logo acima da Praça de Alimentação.',
+    mapUrl: 'https://devfestsjc.ai.studio/'
+  }
 
   const getSpeakerTracks = (speaker) => {
     if (!speaker || !speaker.track) return []
@@ -331,6 +381,7 @@ const App = () => {
                 <span className="logo-text">DevFest São José dos Campos</span>
               </div>
               <div className="nav-links">
+                <a href="#app-evento">App do Evento</a>
                 <a href="#trilhas">Trilhas</a>
                 <a href="#palestrantes">Palestrantes</a>
                 <a href="#agenda">Agenda</a>
@@ -375,6 +426,71 @@ const App = () => {
               </a>
               <a href="#palestrantes" className="btn btn-secondary">Saiba Mais</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* App do Evento Section */}
+      <section id="app-evento" className="section event-app" aria-labelledby="event-app-title">
+        <div className="container">
+          <div className="event-app-wrapper">
+            <article className="event-app-card">
+              <div className="event-app-content">
+                <span className="event-app-badge">
+                  <Sparkles size={16} aria-hidden="true" />
+                  App Oficial • DevFest SJC 2026
+                </span>
+                <h2 id="event-app-title" className="event-app-title">
+                  Acesse nosso app do evento
+                </h2>
+                <p className="event-app-description">
+                  Tenha a experiência completa do DevFest São José dos Campos na palma da mão: consulte a programação em tempo real, encontre salas e trilhas no mapa interativo do PIT e explore todos os palestrantes.
+                </p>
+                <ul className="event-app-features">
+                  <li>
+                    <Calendar size={18} aria-hidden="true" />
+                    <span>Agenda por trilha e horários</span>
+                  </li>
+                  <li>
+                    <MapPin size={18} aria-hidden="true" />
+                    <span>Mapa interativo do evento</span>
+                  </li>
+                  <li>
+                    <Users size={18} aria-hidden="true" />
+                    <span>Guia de palestrantes e salas</span>
+                  </li>
+                </ul>
+                <div className="event-app-actions">
+                  <a
+                    href="https://devfestsjc.ai.studio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-large event-app-cta"
+                  >
+                    <Smartphone size={20} aria-hidden="true" />
+                    Acesse nosso app do evento
+                    <ExternalLink size={18} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <div className="event-app-visual" aria-hidden="true">
+                <div className="event-app-phone">
+                  <div className="event-app-phone-notch" />
+                  <div className="event-app-phone-screen">
+                    <div className="event-app-phone-icon">
+                      <Smartphone size={36} />
+                    </div>
+                    <span className="event-app-phone-name">DevFest SJC 2026</span>
+                    <span className="event-app-phone-url">devfestsjc.ai.studio</span>
+                    <div className="event-app-phone-pills">
+                      <span>Agenda</span>
+                      <span>Mapa</span>
+                      <span>Trilhas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -491,17 +607,17 @@ const App = () => {
                 style={{ borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}
               />
             </div>
-            <div className="volunteers-text">
+              <div className="volunteers-text">
               <h3>Ambiente Inclusivo 👶🎨⚙️</h3>
-              <p>Pensando em um ambiente incluso, vocês podem trazer suas crianças!</p>
+              <p>Pensando em um ambiente inclusivo, vocês podem trazer suas crianças para viver um dia de descobertas e criatividade!</p>
               <ul style={{ textAlign: 'left', marginTop: '16px', lineHeight: '1.6' }}>
-                <li><strong>0 a 3 anos:</strong> podem curtir o evento junto com os pais.</li>
-                <li><strong>4 a 5 anos:</strong> participam da Trilha Criativa, com atividades de desenho e expressão artística.</li>
-                <li><strong>6 anos ou mais:</strong> vão se divertir na Trilha Maker, com oficinas de ciência e tecnologia.</li>
+                <li><strong>2 a 5 anos (Unimate Maker):</strong> experiências lúdicas e educativas sem telas, com contação de história, robótica estrutural, jogos e experimentação sensorial.</li>
+                <li><strong>6 a 15 anos (MV Cultura Maker):</strong> desenvolvimento de um game, montagem e customização de um Carro Maker na prática.</li>
+                <li><strong>Localização:</strong> 1º Andar (Térreo) do Parque de Inovação Tecnológica (PIT), com acesso pelo Corredor das Salas Nexus, logo acima da Praça de Alimentação.</li>
               </ul>
               <br/>
               <small style={{ display: 'block', textAlign: 'left', color: '#666' }}>
-                * Os pais são 100% responsáveis pelas crianças durante o evento.<br/>
+                * Os pais são 100% responsáveis pelas crianças durante o evento (inclusive nos intervalos de almoço e coffee break).<br/>
                 ** O ingresso Kids é gratuito e exclusivo para crianças de participantes inscritos.<br/>
                 *** Para adquirir o ingresso da criança, é necessário informar o número de inscrição do responsável.
               </small>
@@ -598,42 +714,45 @@ const App = () => {
                           </div>
                         </div>
                       ) : track.type === 'kids' ? (
-                        /* Trilha Kids */
+                        /* Trilha Kids (6-15 anos) */
                         <div className="kids-schedule">
                           <div className="schedule-header">
-                            <h3>Trilha Kids - Atividades para crianças</h3>
-                            <p>Com <strong>Marcus Valerio</strong> ou <strong>Tio Marquinhos</strong></p>
+                            <h3>Trilha Kids – MV Cultura Maker</h3>
+                            <p>Um dia de criatividade, tecnologia e aprendizado na prática! As crianças terão a oportunidade de desenvolver um game, construir e personalizar seu próprio carro Maker, explorando habilidades de raciocínio lógico, criatividade e resolução de problemas.</p>
+                            <p className="kids-conductor">Condução: <strong>Tio Marquinhos (Marcus Valerio) – MV Cultura Maker</strong></p>
                             <div className="partnership-info">
-                              <img src="/images/mv-cultura-maker-logo.png" alt="MV Cultura Maker" className="partner-logo"
+                              <img src="images/sponsors/mv-maker.png" alt="MV Cultura Maker" className="partner-logo"
                                    onError={(e) => {
-                                     e.target.src = 'https://via.placeholder.com/120x60/34a853/ffffff?text=MV+CULTURA+MAKER'
+                                     e.target.style.display = 'none'
                                    }} />
                             </div>
                           </div>
                           <div className="instructor-section">
-                            <div className="instructor-card">
+                            <div className="instructor-card instructor-card--kids">
                               <div className="instructor-avatar">
-                                <img src="/images/speakers/marcus.jpeg" alt="Marcus Valerio"
+                                <img src="images/speakers/marcus.jpeg" alt="Tio Marquinhos (Marcus Valerio)"
                                      onError={(e) => {
                                        e.target.src = `https://ui-avatars.com/api/?name=Marcus+Valerio&size=120&background=34a853&color=ffffff&bold=true&format=png`
                                      }} />
                               </div>
                               <div className="instructor-info">
-                                <h4>Marcus Valerio</h4>
+                                <h4>Tio Marquinhos (Marcus Valerio)</h4>
+                                <span className="instructor-org">MV Cultura Maker · 6 a 15 anos</span>
                               </div>
                             </div>
                           </div>
                           <div className="schedule-grid">
-                            {kidsActivities.map((item, index) => (
-                              <div key={index} className={`schedule-item kids-item ${item.type}`}>
+                            {kidsSchedule.map((item) => (
+                              <div key={`${item.time}-${item.activity}`} className={`schedule-item kids-item kids-item--${item.type}`}>
                                 <div className="schedule-time">
+                                  <span className="kids-item-label">{item.label}</span>
                                   <span className="time kids-time">{item.time}</span>
                                 </div>
                                 <div className="schedule-content kids-content">
                                   <div className="activity-info">
                                     <h3>
-                                      <span className={`activity-type ${item.type}`}>
-                                        {item.type === 'programming' ? '💻' : '🔧'}
+                                      <span className={`activity-type ${item.type}`} aria-hidden="true">
+                                        {item.icon}
                                       </span>
                                       {item.activity}
                                     </h3>
@@ -644,67 +763,109 @@ const App = () => {
                             ))}
                           </div>
                           <div className="kids-info">
-                            <p><strong>Idades:</strong> 6 a 15 anos</p>
+                            <p><strong>Faixa etária:</strong> 6 a 15 anos</p>
+                            <p><strong>Onde encontrar:</strong> {kidsLocationInfo.text}</p>
                             <p><strong>Responsabilidade:</strong> Os pais são 100% responsáveis pelas crianças durante o evento</p>
+                            <a
+                              href={kidsLocationInfo.mapUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="kids-map-link"
+                            >
+                              <MapPin size={16} aria-hidden="true" />
+                              Ver no mapa do evento
+                              <ExternalLink size={14} aria-hidden="true" />
+                            </a>
                           </div>
                         </div>
                       ) : track.type === 'kids-little' ? (
                         /* Trilha Kids Little (2-5 anos) */
                         <div className="kids-little-schedule">
                           <div className="schedule-header">
-                            <h3>Dia de Descobertas para crianças de 2 a 5 anos</h3>
-                            <p>Experiências lúdicas e educativas que envolvem criatividade, construção, jogos, experimentação e descobertas. Tudo de forma prática, sem telas e sem programação.</p>
-                            <p>Com <strong>Nathalia Braga</strong></p>
+                            <h3>Trilha Kids – Unimate Maker</h3>
+                            <p>Um dia de descobertas para pequenos inventores! A proposta é oferecer experiências lúdicas e educativas que envolvam criatividade, construção, jogos, experimentação e descobertas. Tudo de forma prática, sem telas e sem programação.</p>
+                            <p className="kids-conductor">Condução: <strong>Nathalia Braga – Unimate Maker</strong></p>
                             <div className="partnership-info">
-                              <img src="/images/unimate-maker-logo.png" alt="Unimate Maker" className="partner-logo unimate"
+                              <img src="images/sponsors/mv-maker-kid.jpeg" alt="Unimate Maker" className="partner-logo unimate"
                                    onError={(e) => {
-                                     e.target.src = 'https://via.placeholder.com/150x80/ff6b9d/ffffff?text=UNIMATE+MAKER'
+                                     e.target.style.display = 'none'
                                    }} />
                             </div>
                           </div>
                           <div className="instructor-section">
                             <div className="instructor-card">
                               <div className="instructor-avatar">
-                                <img src="/images/speakers/natalia.jpeg" alt="Nathalia Braga"
+                                <img src="images/speakers/natalia.jpeg" alt="Nathalia Braga"
                                      onError={(e) => {
                                        e.target.src = `https://ui-avatars.com/api/?name=Nathalia+Braga&size=120&background=ff6b9d&color=ffffff&bold=true&format=png`
                                      }} />
                               </div>
                               <div className="instructor-info">
                                 <h4>Nathalia Braga</h4>
+                                <span className="instructor-org">Unimate Maker · 2 a 5 anos</span>
                               </div>
                             </div>
                           </div>
-                          {kidsLittlePeriods.map((period) => (
-                            <div key={period.period} className="kids-little-period">
-                              <div className="kids-little-period-header">
-                                <span className="kids-little-period-label">{period.period} · {period.time}</span>
-                                <h4>
-                                  <span className="activity-type robotics">{period.icon}</span>
-                                  {period.theme}
-                                </h4>
-                              </div>
-                              <div className="schedule-grid">
-                                {period.activities.map((item) => (
-                                  <div key={item.time} className="schedule-item kids-little-item robotics">
-                                    <div className="schedule-time">
-                                      <span className="time kids-little-time">{item.time}</span>
-                                    </div>
-                                    <div className="schedule-content kids-little-content">
-                                      <div className="activity-info">
-                                        <h3>{item.activity}</h3>
-                                        <p className="activity-description">{item.description}</p>
+                          {kidsLittleSchedule.map((entry) => (
+                            entry.kind === 'period' ? (
+                              <div key={entry.period} className="kids-little-period">
+                                <div className="kids-little-period-header">
+                                  <span className="kids-little-period-label">{entry.period} · {entry.time}</span>
+                                  <h4>
+                                    <span className="activity-type robotics" aria-hidden="true">{entry.icon}</span>
+                                    {entry.theme}
+                                  </h4>
+                                </div>
+                                <div className="schedule-grid">
+                                  {entry.activities.map((item) => (
+                                    <div key={item.time} className="schedule-item kids-little-item robotics">
+                                      <div className="schedule-time">
+                                        <span className="time kids-little-time">{item.time}</span>
+                                      </div>
+                                      <div className="schedule-content kids-little-content">
+                                        <div className="activity-info">
+                                          <h3>{item.activity}</h3>
+                                          <p className="activity-description">{item.description}</p>
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
-                                ))}
+                                  ))}
+                                </div>
                               </div>
-                            </div>
+                            ) : (
+                              <div key={`${entry.time}-${entry.activity}`} className="kids-little-milestone">
+                                <div className={`schedule-item kids-little-item kids-little-item--${entry.variant}`}>
+                                  <div className="schedule-time">
+                                    <span className="time kids-little-time">{entry.time}</span>
+                                  </div>
+                                  <div className="schedule-content kids-little-content">
+                                    <div className="activity-info">
+                                      <h3>
+                                        <span className="activity-type robotics" aria-hidden="true">{entry.icon}</span>
+                                        {entry.activity}
+                                      </h3>
+                                      <p className="activity-description">{entry.description}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            )
                           ))}
                           <div className="kids-little-info">
-                            <p><strong>Idades:</strong> 2 a 5 anos</p>
+                            <p><strong>Faixa etária:</strong> 2 a 5 anos</p>
                             <p><strong>Formato:</strong> três períodos com oficinas independentes</p>
+                            <p><strong>Onde encontrar:</strong> {kidsLocationInfo.text}</p>
                             <p><strong>Responsabilidade:</strong> Os pais são 100% responsáveis pelas crianças durante o evento</p>
+                            <a
+                              href={kidsLocationInfo.mapUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="kids-map-link kids-map-link--little"
+                            >
+                              <MapPin size={16} aria-hidden="true" />
+                              Ver no mapa do evento
+                              <ExternalLink size={14} aria-hidden="true" />
+                            </a>
                           </div>
                         </div>
                       ) : (
@@ -1236,6 +1397,7 @@ const App = () => {
             <div className="footer-section">
               <h4>Links Rápidos</h4>
               <ul>
+                <li><a href="#app-evento">App do Evento</a></li>
                 <li><a href="#trilhas">Trilhas</a></li>
                 <li><a href="#palestrantes">Palestrantes</a></li>
                 <li><a href="#agenda">Agenda</a></li>

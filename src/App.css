@@ -235,6 +235,200 @@
   }
 }
 
+/* Event App Section */
+.event-app {
+  background: white;
+}
+
+.event-app-wrapper {
+  container: event-app / inline-size;
+  inline-size: 100%;
+}
+
+.event-app-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 2.5rem;
+  padding-inline: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #161822 0%, #1e2438 60%, #172a45 100%);
+  color: white;
+  box-shadow: 0 12px 40px rgba(22, 24, 34, 0.16);
+}
+
+.event-app-card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5px;
+  background: var(--gradient-multicolor);
+}
+
+.event-app-content {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.event-app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  padding-block: 0.4rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  background: rgba(66, 133, 244, 0.18);
+  border: 1px solid rgba(66, 133, 244, 0.4);
+  color: #9ec5ff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.event-app-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: white;
+}
+
+.event-app-description {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-inline-size: 58ch;
+}
+
+.event-app-features {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.event-app-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.event-app-features svg {
+  color: var(--google-yellow);
+  flex-shrink: 0;
+}
+
+.event-app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block-start: 0.25rem;
+}
+
+.event-app-cta:focus-visible {
+  outline: 3px solid var(--google-yellow);
+  outline-offset: 3px;
+}
+
+.event-app-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.event-app-phone {
+  inline-size: 240px;
+  padding: 12px;
+  border-radius: 32px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.event-app-phone-notch {
+  inline-size: 76px;
+  block-size: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  margin-inline: auto;
+  margin-block-end: 12px;
+}
+
+.event-app-phone-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 2rem;
+  padding-inline: 1.25rem;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(66, 133, 244, 0.22) 0%, rgba(52, 168, 83, 0.16) 55%, rgba(251, 188, 4, 0.18) 100%);
+  text-align: center;
+}
+
+.event-app-phone-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 68px;
+  block-size: 68px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--google-yellow);
+}
+
+.event-app-phone-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: white;
+}
+
+.event-app-phone-url {
+  font-size: 0.85rem;
+  color: #9ec5ff;
+  font-weight: 500;
+}
+
+.event-app-phone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-block-start: 0.25rem;
+}
+
+.event-app-phone-pills span {
+  padding-block: 0.25rem;
+  padding-inline: 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@container event-app (inline-size > 760px) {
+  .event-app-card {
+    grid-template-columns: 1.45fr 0.75fr;
+    padding-block: 3rem;
+    padding-inline: 3rem;
+    gap: 3rem;
+  }
+}
+
 /* Last Year Video Styles */
 .last-year-video {
   background: var(--light-color);
@@ -1798,6 +1992,213 @@ html {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* Kids Schedule Styles (6-15 anos - MV Cultura Maker) */
+.kids-schedule {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.kids-conductor {
+  margin-top: 0.75rem !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.partnership-info {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.partner-logo {
+  max-height: 70px;
+  width: auto;
+  border-radius: 12px;
+  background: white;
+  padding: 0.4rem 0.75rem;
+}
+
+.instructor-card--kids {
+  background: rgba(52, 168, 83, 0.12);
+  border-color: rgba(52, 168, 83, 0.35);
+}
+
+.instructor-card--kids .instructor-avatar img {
+  border-color: rgba(52, 168, 83, 0.6);
+}
+
+.instructor-card--kids .instructor-info h4 {
+  color: #6ee798;
+}
+
+.instructor-org {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.kids-item {
+  background: rgba(52, 168, 83, 0.08);
+  border: 2px solid rgba(52, 168, 83, 0.25);
+}
+
+.kids-item::before {
+  background: linear-gradient(90deg, #34a853, #fbbc04, #4285f4);
+}
+
+.kids-item:hover {
+  background: rgba(52, 168, 83, 0.13);
+  border-color: rgba(52, 168, 83, 0.45);
+}
+
+.kids-item--break {
+  background: rgba(251, 188, 4, 0.08);
+  border-color: rgba(251, 188, 4, 0.28);
+}
+
+.kids-item--break::before {
+  background: linear-gradient(90deg, #fbbc04, #ea4335);
+}
+
+.kids-item--closing {
+  background: rgba(66, 133, 244, 0.1);
+  border-color: rgba(66, 133, 244, 0.35);
+}
+
+.kids-item--closing::before {
+  background: linear-gradient(90deg, #4285f4, #34a853, #fbbc04);
+}
+
+.kids-item-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kids-time {
+  color: #6ee798;
+  font-weight: 700;
+  font-size: 1.25rem;
+  background: rgba(52, 168, 83, 0.14);
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 168, 83, 0.35);
+}
+
+.kids-item--break .kids-time {
+  color: #fbbc04;
+  background: rgba(251, 188, 4, 0.12);
+  border-color: rgba(251, 188, 4, 0.35);
+}
+
+.kids-item--closing .kids-time {
+  color: #9ec5ff;
+  background: rgba(66, 133, 244, 0.14);
+  border-color: rgba(66, 133, 244, 0.38);
+}
+
+.kids-content {
+  flex: 1;
+}
+
+.activity-type {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.kids-info {
+  margin-top: 3rem;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(52, 168, 83, 0.1);
+  border: 1px solid rgba(52, 168, 83, 0.35);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.kids-info p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.kids-info strong {
+  color: #6ee798;
+}
+
+.kids-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(52, 168, 83, 0.2);
+  border: 1px solid rgba(52, 168, 83, 0.5);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.kids-map-link:hover {
+  background: rgba(52, 168, 83, 0.35);
+  transform: translateY(-2px);
+}
+
+.kids-map-link:focus-visible {
+  outline: 3px solid var(--google-yellow);
+  outline-offset: 2px;
+}
+
+.kids-map-link--little {
+  background: rgba(255, 107, 157, 0.2);
+  border-color: rgba(255, 107, 157, 0.5);
+}
+
+.kids-map-link--little:hover {
+  background: rgba(255, 107, 157, 0.35);
+}
+
+.kids-little-milestone {
+  margin-bottom: 2.5rem;
+}
+
+.kids-little-item--break {
+  background: rgba(251, 188, 4, 0.08);
+  border-color: rgba(251, 188, 4, 0.28);
+}
+
+.kids-little-item--break .kids-little-time {
+  color: #fbbc04;
+  background: rgba(251, 188, 4, 0.12);
+  border-color: rgba(251, 188, 4, 0.35);
+}
+
+.kids-little-item--closing {
+  background: rgba(66, 133, 244, 0.1);
+  border-color: rgba(66, 133, 244, 0.35);
+}
+
+.kids-little-item--closing .kids-little-time {
+  color: #9ec5ff;
+  background: rgba(66, 133, 244, 0.14);
+  border-color: rgba(66, 133, 244, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kids-map-link {
+    transition: none;
+  }
+
+  .kids-map-link:hover {
+    transform: none;
+  }
+}
+
 /* Kids Little Schedule Styles */
 .kids-little-schedule {
   max-width: 700px;
@@ -2272,6 +2673,7 @@ html {
     font-size: 1rem;
   }
 
+  .kids-time,
   .kids-little-time {
     font-size: 1.1rem;
     padding: 0.4rem 0.8rem;
